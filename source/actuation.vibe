@@ -1,0 +1,80 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// eucalyptus-viminalis runtime actuation. Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// Clips: CalmBreezeFoliarSway GustyStormCanopyBend RootSlopeStrataSettle
+// Wind sway, seasonal bloom, perch, and epicormic recovery. Non-violent.
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    let bedrock = 4.200;
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/eucalyptus-viminalis",
+        domain: "biosphere",
+        collar_y_m: terrain_y,
+        taproot_tip_y_m: terrain_y - bedrock,
+        mechanism_state: "CalmBreezeFoliarSway",
+        sway_hz: 0.180,
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
+    };
+}
+
+pure fn on_tick(speed_ms: f64, time_s: f64, wind_ms: f64) {
+    let two_pi = 6.283185307179586;
+    let gust = clamp(wind_ms / 16.0, 0.0, 1.0);
+    let sway = gust * math.sin(two_pi * 0.180 * time_s);
+    let flutter = gust * math.sin(two_pi * 0.576 * time_s);
+    return {
+        clip_calm: 1.0 - gust,
+        clip_gust: gust,
+        trunk_bend_rad: sway * 0.06,
+        foliar_flutter_rad: flutter * 0.18,
+        wind_ms: clamp(wind_ms, 0.0, 24.0)
+    };
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let near_perch = if distance_m < 12.0 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        named_triggers: "trigger_wind_field_gust trigger_seasonal_phenology_bloom trigger_pollinator_or_bird_perch trigger_bushfire_epicormic_recovery",
+        wind_gust: if trigger_id < 1.5 { 1.0 } else { 0.0 },
+        phenology_bloom: if trigger_id > 1.5 && trigger_id < 2.5 { 1.0 } else { 0.0 },
+        bird_or_pollinator_perch: near_perch,
+        epicormic_recovery: if trigger_id > 3.5 { 1.0 } else { 0.0 },
+        non_violent: true
+    };
+}
+
+pure fn on_macro(macro_id: f64, season_01: f64) {
+    let season = clamp(season_01, 0.0, 1.0);
+    return {
+        macro_id: macro_id,
+        season_01: season,
+        morph_SeasonalFlushBlossom: season,
+        morph_DroughtLeafTurgorCurl: 1.0 - season,
+        morph_EpicormicPostFireResprout: if macro_id > 2.5 { season } else { 0.0 }
+    };
+}
+
+pure fn summarize_observation(satiety_01: f64, visitors: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/eucalyptus-viminalis",
+        asset_class: "flora",
+        load_01: clamp(satiety_01, 0.0, 1.0),
+        visitor_count: visitors,
+        summary: "eucalyptus-viminalis collar at y=0; clips CalmBreezeFoliarSway GustyStormCanopyBend RootSlopeStrataSettle"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2024.0);
+let sample_tick = on_tick(0.0, 1.2, 3.5);
+let sample_trigger = on_trigger(3.0, 8.0);
+let sample_macro = on_macro(1.0, 0.65);
+let sample_summary = summarize_observation(0.7, 1.0);

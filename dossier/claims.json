@@ -1,0 +1,16 @@
+{
+  "schema": "ecopunk.model-completion-claims/v1",
+  "subject_id": "urn:qualia:asset:eucalyptus-viminalis",
+  "work_packet": "TW-25",
+  "enforcement_mode": "advisory",
+  "human_review_status": "unreviewed_publish_as_is",
+  "promoted_by_did": null,
+  "non_violent": true,
+  "open_obligations": [
+    "Human visual review of previews remains open.",
+    "No natural-person identifier is asserted by this scaffold."
+  ],
+  "title": "Eucalyptus viminalis (Manna gum)",
+  "asset_class": "flora",
+  "dimension_note": "Height and dbh follow the public trait-cache midpoint. Crown and root are authored rigging proportions."
+}
