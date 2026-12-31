@@ -14,7 +14,7 @@ pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
 pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
     let bedrock = 4.200;
     return {
-        entity_iri: "https://ecopunk.org/entity/taxa/eucalyptus-viminalis",
+        entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/eucalyptus-viminalis",
         domain: "biosphere",
         collar_y_m: terrain_y,
         taproot_tip_y_m: terrain_y - bedrock,
@@ -65,7 +65,7 @@ pure fn on_macro(macro_id: f64, season_01: f64) {
 
 pure fn summarize_observation(satiety_01: f64, visitors: f64) {
     return {
-        entity_iri: "https://ecopunk.org/entity/taxa/eucalyptus-viminalis",
+        entity_iri: "https://ns.civics.au/ecopunk/entity/taxa/eucalyptus-viminalis",
         asset_class: "flora",
         load_01: clamp(satiety_01, 0.0, 1.0),
         visitor_count: visitors,
@@ -78,3 +78,9 @@ let sample_tick = on_tick(0.0, 1.2, 3.5);
 let sample_trigger = on_trigger(3.0, 8.0);
 let sample_macro = on_macro(1.0, 0.65);
 let sample_summary = summarize_observation(0.7, 1.0);
+
+let host_dispatch = capability.invoke("biosphere.flora.step_canopy", {
+    entity_iri: "https://ns.civics.au/entity/taxa/eucalyptus-viminalis",
+    asset_class: "flora",
+    state: sample_spawn
+});

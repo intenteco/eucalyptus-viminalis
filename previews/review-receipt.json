@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 1459328,
-    "path": "\\\\?\\C:\\github\\eco-intent\\eucalyptus-viminalis\\dist\\eucalyptus-viminalis.10d",
+    "path": "\\/?/<workspace>/eco-intent/eucalyptus-viminalis/dist/eucalyptus-viminalis.10d",
     "sha256": "64cfee61648a7561c2e95e5e325e9c0673834d2ff5b29e43ccb3a8d525f758e3"
   },
   "textures": {

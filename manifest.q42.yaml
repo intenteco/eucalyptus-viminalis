@@ -1,5 +1,5 @@
 schema: "yaml-ld-q42/v2"
-"@id": "https://ecopunk.org/entity/taxa/eucalyptus-viminalis"
+"@id": "https://ns.civics.au/ecopunk/entity/taxa/eucalyptus-viminalis"
 "@type": "HypermediaAssetManifest"
 name: "eucalyptus-viminalis"
 slug: "eucalyptus-viminalis"
@@ -36,3 +36,18 @@ maturity_tier: "M0"
 provenance:
   was_derived_from: "urn:sha256:8748aba2b5deb370528896dd52434dae71ca7ce3d3e02f180126bc7ee860631a"
   pre_upgrade_sha256: "8748aba2b5deb370528896dd52434dae71ca7ce3d3e02f180126bc7ee860631a"
+
+spatial_boundaries:
+  aabb_min_m: [-7.6991, -0.0, -7.5877]
+  aabb_max_m: [7.5554, 29.6561, 7.5454]
+  coordinate_frame: "right_handed_y_up_meters"
+
+multi_scale_layers:
+  - "L0Continuum"
+  - "L1RigidArticulatedPgaXpbd"
+  - "L2SoftBodyFluid"
+  - "L3MolecularChemical"
+  - "L4CellularBiological"
+  - "L5EcologicalGeomorphic"
+  - "L6QuantumPhysics"
+human_review_status: "PENDING_HUMAN_REVIEW"

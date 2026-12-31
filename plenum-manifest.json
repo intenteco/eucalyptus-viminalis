@@ -1,7 +1,7 @@
 {
   "schema_version": "yaml-ld-q42/v2",
   "asset_schema": "hmc-asset-schema/v2",
-  "@id": "https://ecopunk.org/entity/taxa/eucalyptus-viminalis",
+  "@id": "https://ns.civics.au/ecopunk/entity/taxa/eucalyptus-viminalis",
   "slug": "eucalyptus-viminalis",
   "title": "Eucalyptus viminalis (Manna gum)",
   "source_repo": "eco-intent",
