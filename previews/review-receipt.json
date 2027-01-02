@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 1394816,
-    "path": "\\\\?\\C:\\github\\eco-intent\\eucalyptus-viminalis\\dist\\eucalyptus-viminalis-pbr.10d",
+    "path": "eucalyptus-viminalis/dist/eucalyptus-viminalis-pbr.10d",
     "sha256": "d4e5a8ccd1989a21ab1686ba7bd4bfc97570fe21e57e0199805668e5e62ba8c9"
   },
   "textures": {
     "asset_key": "outputs/eucalyptus-viminalis-pbr.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\eco-intent\\eucalyptus-viminalis\\dist\\eucalyptus-viminalis.hmc",
+    "hmc_path": "eucalyptus-viminalis/dist/eucalyptus-viminalis.hmc",
     "hmc_sha256": "d78c17ad9a4e6d46c8571113257568041359fee5c1be5a9553a0565a24ab0429",
     "requested": 0,
     "resident": 0
